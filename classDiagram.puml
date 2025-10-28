@@ -12,6 +12,7 @@ enum GameState {
 }
 
 'interfaces
+'abstract class would be better here as interfaces only have constants. We need variables
 interface Road {
     - type : RoadType
     - start : int
