@@ -1,0 +1,86 @@
+@startuml
+
+'enums
+enum RoadType {
+    SNAKE
+    LADDER
+}
+
+enum GameState {
+    IN_PROGRESS
+    FINISHED
+}
+
+'interfaces
+interface Road {
+    - type : RoadType
+    - start : int
+    - end : int
+
+    +travel() : int
+}
+
+'classes
+class Player {
+    - position : int
+
+
+    <<constructor>> Player()
+    +movePlayer() : void
+}
+
+class Board {
+    - size : int
+    - allRoads : map<int, Road>
+
+    <<constructor>> Board()
+    -addRoad() : void
+}
+
+class Dice {
+    -min : int
+    -max : int
+    +roll() : int
+}
+
+class Game {
+    - board : Board
+    - players : array<Player>
+    - state : GameState
+    - dice : Dice
+    - curPlayer : int
+
+    <<constructor>> Game()
+    +start() : void
+    -hasWon() : bool
+    -playTurn() : void
+    -updateTurn(): void
+
+}
+
+class Snake {
+    - type : RoadType
+    - start : int
+    - end : int
+    +travel() : int
+}
+
+class Ladder {
+    - type : RoadType
+    - start : int
+    - end : int
+
+    +travel() : int
+}
+
+'relations
+Game *-- GameState
+Road *-- RoadType
+Snake ..|> Road
+Ladder ..|> Road
+Game o-- Player
+Board *-- Road
+Game o-- Board
+Game o-- Dice
+
+@enduml
