@@ -28,6 +28,14 @@ func NewGame() *Game {
 }
 
 func (g *Game) Start() {
+	g.board.addRoad(1,25, LADDER)
+	g.board.addRoad(10,55, LADDER)
+	g.board.addRoad(23,65, LADDER)
+	g.board.addRoad(44,90, LADDER)
+	g.board.addRoad(78,25, SNAKE)
+	g.board.addRoad(89,50, SNAKE)
+	g.board.addRoad(29,5, SNAKE)
+
     for g.state != FINISHED {
         g.playTurn()
     }
@@ -45,7 +53,8 @@ func (g *Game) playTurn()  {
 
     roadValue, ok := g.board.allRoads[newPosition]
     if ok {
-            newPosition = roadValue.travel()
+    	fmt.Println("Jumped from ", roadValue.getStart(), " to ", roadValue.travel(), " type: ", roadValue.getType())
+        newPosition = roadValue.travel()
     }
     g.players[g.curPlayer].move(newPosition)
 

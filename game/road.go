@@ -11,6 +11,8 @@ const (
 // interface
 type road interface {
     travel() int
+    getStart() int
+    getType() roadType
 }
 
 // implementation
@@ -21,6 +23,14 @@ type snake struct {
 
 func (s *snake) travel() int {
     return s.end
+}
+
+func (s *snake) getStart() int {
+    return s.start
+}
+
+func (s *snake) getType() roadType {
+    return s.roadType
 }
 
 func newSnake(start int, end int) *snake {
@@ -38,6 +48,14 @@ type ladder struct {
 
 func (l *ladder) travel() int {
     return l.end
+}
+
+func (l *ladder) getStart() int {
+    return l.start
+}
+
+func (l *ladder) getType() roadType {
+    return l.roadType
 }
 
 func newLadder(start int, end int) *ladder {
